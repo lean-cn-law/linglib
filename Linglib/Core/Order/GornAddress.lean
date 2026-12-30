@@ -5,6 +5,7 @@ Authors: Robert Hawkins
 -/
 module
 
+public import Linglib.Core.Order.GornAddress.Runtime
 public import Mathlib.Algebra.FreeMonoid.Basic
 public import Mathlib.Algebra.Order.IsBotOne
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
@@ -67,35 +68,9 @@ right is not, so the addresses are not an ordered monoid.
 
 @[expose] public section
 
-/-- A Gorn address: the daughter indices on the way down from the root of a tree. -/
-@[ext]
-structure GornAddress where
-  /-- The daughter indices, from the root down. -/
-  toList : List ℕ
-  deriving DecidableEq, Repr
-
-attribute [coe] GornAddress.toList
-
-/-- An address is read as its list of indices wherever a list is expected. -/
-instance : CoeOut GornAddress (List ℕ) := ⟨GornAddress.toList⟩
-
 namespace GornAddress
 
 variable {p q r : GornAddress}
-
-/-! ### Chaining -/
-
-/-- The root address. -/
-instance : One GornAddress := ⟨⟨[]⟩⟩
-
-/-- Chaining: the address reached by following `q` from `p`. -/
-instance : Mul GornAddress := ⟨fun p q ↦ ⟨p.toList ++ q.toList⟩⟩
-
-@[simp] theorem toList_one : (1 : GornAddress).toList = [] := rfl
-
-@[simp] theorem toList_mul (p q : GornAddress) : (p * q).toList = p.toList ++ q.toList := rfl
-
-theorem toList_injective : Function.Injective toList := fun _ _ ↦ GornAddress.ext
 
 instance : CancelMonoid GornAddress where
   mul_assoc _ _ _ := GornAddress.ext (List.append_assoc ..)
@@ -103,11 +78,6 @@ instance : CancelMonoid GornAddress where
   mul_one _ := GornAddress.ext (List.append_nil _)
   mul_left_cancel _ _ _ h := GornAddress.ext (List.append_cancel_left (congrArg toList h))
   mul_right_cancel _ _ _ h := GornAddress.ext (List.append_cancel_right (congrArg toList h))
-
-/-- The address of the `i`th daughter of the root. -/
-def of (i : ℕ) : GornAddress := ⟨[i]⟩
-
-@[simp] theorem toList_of (i : ℕ) : (of i).toList = [i] := rfl
 
 @[simp] theorem toList_of_pow (i k : ℕ) : (of i ^ k).toList = List.replicate k i := by
   induction k with
@@ -256,19 +226,6 @@ theorem le_mul_iff {s : GornAddress} : r ≤ s * p ↔ r ≤ s ∨ ∃ q, q ≤ 
     · exact mul_le_mul_right hq s
 
 /-! ### Depth -/
-
-/-- The depth of an address: the number of steps from the root. -/
-def depth (p : GornAddress) : ℕ := p.toList.length
-
-@[simp] theorem depth_one : depth 1 = 0 := rfl
-
-@[simp] theorem depth_of (i : ℕ) : depth (of i) = 1 := rfl
-
-@[simp] theorem depth_mul (p q : GornAddress) : depth (p * q) = depth p + depth q :=
-  List.length_append
-
-theorem depth_eq_zero : depth p = 0 ↔ p = 1 :=
-  List.length_eq_zero_iff.trans GornAddress.ext_iff.symm
 
 theorem depth_strictMono : StrictMono depth := fun _ _ h ↦
   (le_def.1 h.le).length_le.lt_of_ne fun hlen ↦

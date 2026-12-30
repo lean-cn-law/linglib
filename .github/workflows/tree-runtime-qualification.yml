@@ -1,0 +1,32 @@
+name: Tree runtime qualification (isolated branch only)
+on:
+  push:
+    branches: ['dot/tree-runtime-qualification-3f591']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [runtime, legacy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ELAN_NO_OVERRIDE_NOTICE: '1'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install official pinned Lean toolchain
+        run: |
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/elan" override set "$(cat lean-toolchain)"
+      - name: Cold ordinary build with exact original API checks
+        run: python3 qualification/tree-runtime/verify.py '${{ matrix.mode }}'
