@@ -46,4 +46,31 @@ inductive UPOS where
   | PUNCT
   deriving DecidableEq, Inhabited, Repr
 
+namespace UPOS
+
+/-- The eight traditional parts of speech of English. -/
+inductive TraditionalPOS where
+  | noun
+  | verb
+  | adjective
+  | adverb
+  | pronoun
+  | preposition
+  | conjunction
+  | interjection
+  deriving DecidableEq, Repr
+
+/-- The traditional part of speech a tag refines, if any. -/
+def traditional : UPOS → Option TraditionalPOS
+  | NOUN | PROPN => some .noun
+  | VERB | AUX => some .verb
+  | ADJ | DET | NUM => some .adjective
+  | ADV => some .adverb
+  | PRON => some .pronoun
+  | ADP => some .preposition
+  | CCONJ | SCONJ => some .conjunction
+  | INTJ => some .interjection
+  | PART | X | SYM | PUNCT => none
+end UPOS
+
 end UD

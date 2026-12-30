@@ -43,64 +43,12 @@ namespace DepRel
 /-- There are 37 universal relations. -/
 theorem card : Fintype.card DepRel = 37 := rfl
 
-/-- The functional categories of the typology, which classify a dependent by its relation to its
-head. -/
-inductive FunctionalCategory where
-  /-- A core argument of a clausal predicate. -/
-  | core
-  /-- A non-core dependent of a clausal predicate. -/
-  | nonCore
-  /-- A dependent of a nominal. -/
-  | nominalDependent
-  deriving DecidableEq, Fintype, Repr
+run_cmd Lean.withExporting do
+  Lean.Elab.Command.elabCommand (← `(deriving instance Fintype for FunctionalCategory))
 
-/-- The structural categories of the typology, which classify a dependent by its form. -/
-inductive StructuralCategory where
-  | nominal
-  | clause
-  | modifierWord
-  | functionWord
-  deriving DecidableEq, Fintype, Repr
+run_cmd Lean.withExporting do
+  Lean.Elab.Command.elabCommand (← `(deriving instance Fintype for StructuralCategory))
 
-/-- A place in the typology, either a cell of the main table or one of the five groups of
-relations that are not dependency relations in the narrow sense. -/
-inductive Kind where
-  /-- The cell of a functional and a structural category. -/
-  | cell (f : FunctionalCategory) (s : StructuralCategory)
-  /-- The relations of coordination. -/
-  | coordination
-  /-- The relations of multiword expressions. -/
-  | multiwordExpression
-  /-- The relations of loose joining, lists and parataxis. -/
-  | loose
-  /-- The relations of ellipsis, split words and disfluencies. -/
-  | special
-  /-- Punctuation, the root and the unspecified dependency. -/
-  | other
-  deriving DecidableEq, Repr
-
-/-- The place of a relation in the typology. -/
-def kind : DepRel → Kind
-  | nsubj | obj | iobj => .cell .core .nominal
-  | csubj | ccomp | xcomp => .cell .core .clause
-  | obl | vocative | expl | dislocated => .cell .nonCore .nominal
-  | advcl => .cell .nonCore .clause
-  | advmod | discourse => .cell .nonCore .modifierWord
-  | aux | cop | mark => .cell .nonCore .functionWord
-  | nmod | appos | nummod => .cell .nominalDependent .nominal
-  | acl => .cell .nominalDependent .clause
-  | amod => .cell .nominalDependent .modifierWord
-  | det | clf | case => .cell .nominalDependent .functionWord
-  | conj | cc => .coordination
-  | fixed | flat | compound => .multiwordExpression
-  | list | parataxis => .loose
-  | orphan | goeswith | reparandum => .special
-  | punct | root | dep => .other
-
-/-- A relation of the core arguments of a clausal predicate, nominal or clausal. -/
-def IsCore (r : DepRel) : Prop := ∃ s, r.kind = .cell .core s
-
-instance : DecidablePred IsCore := fun _ ↦ inferInstanceAs (Decidable (∃ _, _))
 
 end DepRel
 

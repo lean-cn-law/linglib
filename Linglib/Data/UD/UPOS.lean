@@ -42,29 +42,8 @@ namespace UPOS
 /-- There are seventeen tags. -/
 theorem card : Fintype.card UPOS = 17 := rfl
 
-/-- The eight traditional parts of speech of English. -/
-inductive TraditionalPOS where
-  | noun
-  | verb
-  | adjective
-  | adverb
-  | pronoun
-  | preposition
-  | conjunction
-  | interjection
-  deriving DecidableEq, Fintype, Repr
-
-/-- The traditional part of speech a tag refines, if any. -/
-def traditional : UPOS → Option TraditionalPOS
-  | NOUN | PROPN => some .noun
-  | VERB | AUX => some .verb
-  | ADJ | DET | NUM => some .adjective
-  | ADV => some .adverb
-  | PRON => some .pronoun
-  | ADP => some .preposition
-  | CCONJ | SCONJ => some .conjunction
-  | INTJ => some .interjection
-  | PART | X | SYM | PUNCT => none
+run_cmd Lean.withExporting do
+  Lean.Elab.Command.elabCommand (← `(deriving instance Fintype for TraditionalPOS))
 
 /-- Every traditional part of speech is refined by a tag. -/
 theorem exists_traditional_eq (t : TraditionalPOS) : ∃ p : UPOS, p.traditional = some t := by
