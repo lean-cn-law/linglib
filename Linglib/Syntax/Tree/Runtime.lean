@@ -27,8 +27,8 @@ kind, or a trace's or binder's index and category. -/
 inductive Label (C W : Type*) where
   | terminal : C → W → Label C W
   | phrase : C → PhraseKind → Label C W
-  | trace : ℕ → C → Label C W
-  | bind : ℕ → C → Label C W
+  | trace : Nat → C → Label C W
+  | bind : Nat → C → Label C W
   deriving DecidableEq, Repr
 
 namespace Label
@@ -122,10 +122,10 @@ variable {C W : Type*}
   phrase c .adjunction cs
 
 /-- `trace n c` is a trace of index `n`. -/
-@[match_pattern] abbrev trace (n : ℕ) (c : C) : Tree C W := RoseTree.node (.trace n c) []
+@[match_pattern] abbrev trace (n : Nat) (c : C) : Tree C W := RoseTree.node (.trace n c) []
 
 /-- `bind n c t` is a binder of index `n` over `t`. -/
-@[match_pattern] abbrev bind (n : ℕ) (c : C) (t : Tree C W) : Tree C W :=
+@[match_pattern] abbrev bind (n : Nat) (c : C) (t : Tree C W) : Tree C W :=
   RoseTree.node (.bind n c) [t]
 
 /-- `leaf w` is the word `w`, in a tree without categories. -/
@@ -135,10 +135,10 @@ variable {C W : Type*}
 @[match_pattern] abbrev bin (t₁ t₂ : Tree Unit W) : Tree Unit W := node () [t₁, t₂]
 
 /-- `tr n` is the trace of index `n`, in a tree without categories. -/
-@[match_pattern] abbrev tr (n : ℕ) : Tree Unit W := trace n ()
+@[match_pattern] abbrev tr (n : Nat) : Tree Unit W := trace n ()
 
 /-- `binder n t` is the binder of index `n` over `t`, in a tree without categories. -/
-@[match_pattern] abbrev binder (n : ℕ) (t : Tree Unit W) : Tree Unit W := bind n () t
+@[match_pattern] abbrev binder (n : Nat) (t : Tree Unit W) : Tree Unit W := bind n () t
 
 /-! ### Bracket notation
 
@@ -199,8 +199,8 @@ def cat (t : Tree C W) : C := t.value.cat
 @[simp] theorem cat_terminal (c : C) (w : W) : (terminal c w).cat = c := rfl
 @[simp] theorem cat_phrase (c : C) (k : PhraseKind) (cs : List (Tree C W)) :
     (phrase c k cs).cat = c := rfl
-@[simp] theorem cat_trace (n : ℕ) (c : C) : (trace n c : Tree C W).cat = c := rfl
-@[simp] theorem cat_bind (n : ℕ) (c : C) (t : Tree C W) : (bind n c t).cat = c := rfl
+@[simp] theorem cat_trace (n : Nat) (c : C) : (trace n c : Tree C W).cat = c := rfl
+@[simp] theorem cat_bind (n : Nat) (c : C) (t : Tree C W) : (bind n c t).cat = c := rfl
 
 /-! ### Induction -/
 
@@ -250,9 +250,9 @@ theorem map_rose (f : W → W') (l : Label C W) (cs : List (Tree C W)) :
     (phrase c k cs).map f = phrase c k (cs.map (map f)) := by
   simp [map, phrase, Label.mapWord]
 
-@[simp] theorem map_trace (f : W → W') (n : ℕ) (c : C) : (trace n c).map f = trace n c := rfl
+@[simp] theorem map_trace (f : W → W') (n : Nat) (c : C) : (trace n c).map f = trace n c := rfl
 
-@[simp] theorem map_bind (f : W → W') (n : ℕ) (c : C) (t : Tree C W) :
+@[simp] theorem map_bind (f : W → W') (n : Nat) (c : C) (t : Tree C W) :
     (bind n c t).map f = bind n c (t.map f) := by
   simp [map, bind, Label.mapWord]
 
@@ -272,12 +272,12 @@ theorem map_eq_phrase_iff {k : PhraseKind} {cs' : List (Tree C W')} :
   rcases t with ⟨l, cs⟩
   cases l <;> simp_all [map_rose, Label.mapWord]
 
-theorem map_eq_trace_iff {n : ℕ} : t.map f = trace n c ↔ t = trace n c := by
+theorem map_eq_trace_iff {n : Nat} : t.map f = trace n c ↔ t = trace n c := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, map_trace]⟩
   rcases t with ⟨l, cs⟩
   cases l <;> simp_all [map_rose, Label.mapWord]
 
-theorem map_eq_bind_iff {n : ℕ} {b' : Tree C W'} :
+theorem map_eq_bind_iff {n : Nat} {b' : Tree C W'} :
     t.map f = bind n c b' ↔ ∃ b, t = bind n c b ∧ b.map f = b' := by
   refine ⟨fun h ↦ ?_, fun ⟨b, ht, hb⟩ ↦ by rw [ht, map_bind, hb]⟩
   rcases t with ⟨l, cs⟩
@@ -316,9 +316,9 @@ def yield (t : Tree C W) : List W := t.terminals.map Prod.snd
     (phrase c k cs).terminals = cs.flatMap terminals :=
   (RoseTree.filterMap_leafList_node_of_eq_none rfl cs).trans (List.flatMap_def ..).symm
 
-@[simp] theorem terminals_trace (n : ℕ) (c : C) : (trace n c : Tree C W).terminals = [] := rfl
+@[simp] theorem terminals_trace (n : Nat) (c : C) : (trace n c : Tree C W).terminals = [] := rfl
 
-@[simp] theorem terminals_bind (n : ℕ) (c : C) (t : Tree C W) :
+@[simp] theorem terminals_bind (n : Nat) (c : C) (t : Tree C W) :
     (bind n c t).terminals = t.terminals := by
   simp [terminals, bind, RoseTree.leafList_node_of_ne_nil]
 
@@ -329,9 +329,9 @@ def yield (t : Tree C W) : List W := t.terminals.map Prod.snd
   simp only [yield, terminals_phrase, List.map_flatMap]
   rfl
 
-@[simp] theorem yield_trace (n : ℕ) (c : C) : (trace n c : Tree C W).yield = [] := rfl
+@[simp] theorem yield_trace (n : Nat) (c : C) : (trace n c : Tree C W).yield = [] := rfl
 
-@[simp] theorem yield_bind (n : ℕ) (c : C) (t : Tree C W) : (bind n c t).yield = t.yield := by
+@[simp] theorem yield_bind (n : Nat) (c : C) (t : Tree C W) : (bind n c t).yield = t.yield := by
   simp [yield]
 
 /-! ### Categories and subtrees -/
@@ -355,12 +355,12 @@ theorem mem_cats_rose {c : C} {l : Label C W} {cs : List (Tree C W)} :
     (phrase c k cs).cats = c :: cs.flatMap cats :=
   cats_rose _ cs
 
-@[simp] theorem cats_trace (n : ℕ) (c : C) : (trace n c : Tree C W).cats = [c] := rfl
+@[simp] theorem cats_trace (n : Nat) (c : C) : (trace n c : Tree C W).cats = [c] := rfl
 
-@[simp] theorem cats_bind (n : ℕ) (c : C) (t : Tree C W) : (bind n c t).cats = c :: t.cats := by
+@[simp] theorem cats_bind (n : Nat) (c : C) (t : Tree C W) : (bind n c t).cats = c :: t.cats := by
   simp [cats, bind, Label.cat]
 
-@[simp] theorem subtrees_bind (n : ℕ) (c : C) (t : Tree C W) :
+@[simp] theorem subtrees_bind (n : Nat) (c : C) (t : Tree C W) :
     (bind n c t).subtrees = bind n c t :: t.subtrees := by
   simp [bind]
 
@@ -384,10 +384,10 @@ variable [DecidableEq C] [DecidableEq W] (w w' : W) (c : C)
     leafSubst w w' c (phrase c' k cs) = phrase c' k (cs.map (leafSubst w w' c)) := by
   simp [leafSubst, phrase]
 
-@[simp] theorem leafSubst_trace (n : ℕ) (c' : C) :
+@[simp] theorem leafSubst_trace (n : Nat) (c' : C) :
     leafSubst w w' c (trace n c') = trace n c' := rfl
 
-@[simp] theorem leafSubst_bind (n : ℕ) (c' : C) (t : Tree C W) :
+@[simp] theorem leafSubst_bind (n : Nat) (c' : C) (t : Tree C W) :
     leafSubst w w' c (bind n c' t) = bind n c' (leafSubst w w' c t) := by
   simp [leafSubst, bind]
 

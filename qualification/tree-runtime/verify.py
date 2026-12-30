@@ -8,7 +8,8 @@ assert os.environ['GITHUB_REF']=='refs/heads/dot/tree-runtime-qualification-3f59
 assert os.environ['GITHUB_REPOSITORY']=='lean-cn-law/linglib'
 def git(*a,cwd=R):return sp.check_output(['git',*a],cwd=cwd).decode().strip()
 assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']
-assert git('rev-list','--parents','-n','1','HEAD').split()==[os.environ['GITHUB_SHA'],m['parent']]
+assert git('rev-list','--parents','-n','1','HEAD').split()==[os.environ['GITHUB_SHA'],m['previous']]
+assert git('rev-list','--parents','-n','1',m['previous']).split()==[m['previous'],m['parent']]
 def check_source():
  for q,h in (m['config']|m['source']|m['fixture_sha']).items():assert fh(R/q)==h,q
 check_source();assert not (R/'.lake').exists(),'cold build must begin without .lake'

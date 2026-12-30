@@ -6,18 +6,18 @@
     "lake-manifest.json": "f1d160d3c82928e11a25644c93424b0d805372f4b76d1e70473df8c91fedbdd6"
   },
   "source": {
-    "Linglib/Core/Data/RoseTree/Runtime.lean": "8b4a6beb678f24352542e03e296f57c3a3fb99ae996eebd8be95b1f469c54535",
+    "Linglib/Core/Data/RoseTree/Runtime.lean": "b0357df0e64a48e87876803d505b50d895faf4a7235f44f396825cbe75d7ffe8",
     "Linglib/Core/Data/RoseTree/Basic.lean": "f85d87be2ef2516313cdef7fc7b51689311eb0e419655009be53442f08898062",
     "Linglib/Syntax/Tree/Basic.lean": "bb0532dbca55d4fd9497a13a8ebc98c417497b57b0b99fe9abebcc8e5402f27c",
-    "Linglib/Syntax/Tree/Runtime.lean": "866ed893239d51e5a3b6586761fbf022a8971e38cab08bd1b01140172d647852",
+    "Linglib/Syntax/Tree/Runtime.lean": "0d3d32798143f1ab4847a47a9c5ed008c4564ab442702566deab91b1ef277b07",
     "Linglib/Syntax/Projection/Tree.lean": "fc633a2884e29b2d69d3a497a62864b9158f240acce80cc43e054a48fd847b71",
-    "Linglib/Syntax/Projection/Head.lean": "ba1788c1f12f1a9404b787098bdb09d4c546890a600ee3cb098170578a543a50",
+    "Linglib/Syntax/Projection/Head.lean": "40ec27479c95dbc79809c538f26c5f1edf53af4455328a61029673765b2ab158",
     "Linglib/Core/Order/GornAddress.lean": "c1287b96c01a5d7f66192c412f273949ef13723a80ffcf85d73572664a6df696",
-    "Linglib/Core/Order/GornAddress/Runtime.lean": "c4be8c3b3fbf8d094ffc5b076b513ea7206445631127d199622d38c3bb5e122a",
+    "Linglib/Core/Order/GornAddress/Runtime.lean": "86e1853ce073db0cb87f0278565ef81c0d54ac0065ac27692460d10dfbfe9f72",
     "Linglib/Core/Data/RoseTree/Get.lean": "b604c59753f448a16cef2be4d25569eeb7442267e0b1c5a869455f2c2d7865a6",
     "Linglib/Core/Data/RoseTree/ReplaceAt.lean": "c775402b259494952c304e7704e8e8a2b8da671ccc4868bd6e4465a88257eeb7",
     "Linglib/Core/Data/RoseTree/Positions.lean": "96a6d6548f32c0eb945dd51839ae567c538e58d745b4b997ed1b390fe66f3853",
-    "Linglib/Core/Data/RoseTree/AddressRuntime.lean": "5d7ac65c9a9adb0a4c233c823fcffb67a7bbdaf3c8768e6285c237cc74c54f8b"
+    "Linglib/Core/Data/RoseTree/AddressRuntime.lean": "4759cf97f60f71dd8c2cb3e19bf9de8e688d534e4e9bc2456b0fc1bdd17fdc96"
   },
   "fixture_sha": {
     "qualification/tree-runtime/Runtime.lean": "7d46d6171ebf6426f3f8e1717af89ee83ea610d3f7249685bb2ad53abe903398",
@@ -63,5 +63,6 @@
     "Linglib/Core/Data/RoseTree/Get.lean",
     "Linglib/Core/Data/RoseTree/ReplaceAt.lean",
     "Linglib/Core/Data/RoseTree/Positions.lean"
-  ]
+  ],
+  "previous": "87d3c60bc8b52cb571052e1c28a5610008edb44d"
 }

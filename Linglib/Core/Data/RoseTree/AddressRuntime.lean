@@ -20,7 +20,7 @@ variable {α : Type*}
 def subtreeAt (t : RoseTree α) (p : GornAddress) : Option (RoseTree α) := go t p.toList
 where
   /-- The subtree reached by following a list of daughter indices. -/
-  go : RoseTree α → List ℕ → Option (RoseTree α)
+  go : RoseTree α → List Nat → Option (RoseTree α)
   | t, [] => some t
   | t, i :: rest => t.children[i]?.bind fun c ↦ go c rest
 
@@ -29,7 +29,7 @@ def replaceAt (t : RoseTree α) (p : GornAddress) (new : RoseTree α) : RoseTree
   go new t p.toList
 where
   /-- Replacement along a list of daughter indices. -/
-  go (new : RoseTree α) : RoseTree α → List ℕ → RoseTree α
+  go (new : RoseTree α) : RoseTree α → List Nat → RoseTree α
   | _, [] => new
   | node a cs, i :: p => node a (cs.modify i (go new · p))
 
@@ -38,7 +38,7 @@ tree is added in front of the forest. -/
 def _root_.GornAddress.succHead (p : GornAddress) : GornAddress :=
   ⟨p.toList.modifyHead (· + 1)⟩
 
-@[simp] theorem _root_.GornAddress.succHead_of_mul (i : ℕ) (p : GornAddress) :
+@[simp] theorem _root_.GornAddress.succHead_of_mul (i : Nat) (p : GornAddress) :
     (GornAddress.of i * p).succHead = .of (i + 1) * p := rfl
 
 mutual

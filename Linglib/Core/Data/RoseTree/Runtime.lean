@@ -152,7 +152,7 @@ theorem map_map (g : β → γ) (f : α → β) (t : RoseTree α) : map g (map f
 /-! ### Counting -/
 
 /-- The number of nodes. A leaf counts as `1`. -/
-def numNodes : RoseTree α → ℕ :=
+def numNodes : RoseTree α → Nat :=
   fold fun _ ns ↦ ns.sum + 1
 
 @[simp] theorem numNodes_node (a : α) (cs : List (RoseTree α)) :
@@ -225,9 +225,9 @@ node. -/
 theorem filterMap_leafList_node_of_eq_none {f : α → Option β} {a : α} (ha : f a = none)
     (cs : List (RoseTree α)) :
     (leafList (node a cs)).filterMap f = (cs.map fun c ↦ c.leafList.filterMap f).flatten := by
-  rcases eq_or_ne cs [] with rfl | h
-  · simp [ha]
-  · exact filterMap_leafList_node_of_ne_nil f a h
+  cases cs with
+  | nil => simp [ha]
+  | cons c cs => exact filterMap_leafList_node_of_ne_nil f a (List.cons_ne_nil c cs)
 
 /-! ### Instances -/
 
