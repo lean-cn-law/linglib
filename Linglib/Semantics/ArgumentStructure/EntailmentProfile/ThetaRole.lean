@@ -1,5 +1,7 @@
 module
 
+public import Linglib.Semantics.ArgumentStructure.EntailmentProfile.ThetaRole.Basic
+
 public import Linglib.Semantics.ArgumentStructure.EntailmentProfile.Basic
 public import Mathlib.Order.Interval.Set.OrdConnected
 
@@ -58,20 +60,8 @@ Dowty parenthesizes, decides no label.
 
 namespace ArgumentStructure
 
-/-- The traditional thematic-role labels, read as classes of proto-role entailment profiles. -/
-inductive ThetaRole where
-  | agent
-  | patient
-  | theme
-  | experiencer
-  | goal
-  | source
-  | instrument
-  | stimulus
-  /-- The recipient of a transfer, for which [primus-1999] introduces a Recipient Proto-role
-  ([levin-rappaport-hovav-2005], p. 60). -/
-  | recipient
-  deriving DecidableEq, Repr, Fintype
+run_cmd Lean.withExporting do
+  Lean.Elab.Command.elabCommand (← `(deriving instance Fintype for ThetaRole))
 
 namespace ThetaRole
 
