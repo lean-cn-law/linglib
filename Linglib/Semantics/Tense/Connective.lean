@@ -1,6 +1,7 @@
 module
 
 public import Linglib.Syntax.Category.Verb.Tense
+public import Linglib.Semantics.Tense.Connective.Types
 
 /-!
 # Temporal connectives
@@ -37,28 +38,6 @@ treats; a language file says only which relation a word lexicalizes.
 @[expose] public section
 
 namespace Tense
-
-/-- The temporal relations a connective can lexicalize, the connectives of [heinamaki-1974]. -/
-inductive Connective.Relation where
-  /-- The host begins, or an accomplishment ends, before the complement begins. -/
-  | before
-  /-- Some part of the host follows the complement. -/
-  | after
-  /-- The host begins immediately after the complement. -/
-  | asSoonAs
-  /-- The host and the complement overlap or, when neither takes time, the host follows. -/
-  | when_
-  /-- The host holds at every time when the complement does. -/
-  | whenever
-  /-- The host and a complement that takes time overlap. -/
-  | while_
-  /-- The host holds throughout a complement that takes time. -/
-  | asLongAs
-  /-- The host holds up to the complement. -/
-  | until_
-  /-- The host holds, or has held, in the period from the complement to the present. -/
-  | since
-  deriving DecidableEq, Repr
 
 /-- A temporal connective is a subordinator or preposition relating the time of its host clause to
 that of its complement. -/

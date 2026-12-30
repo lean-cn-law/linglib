@@ -1,38 +1,16 @@
 module
 
 public import Mathlib.Tactic.DeriveFintype
+public import Linglib.Semantics.Aspect.Viewpoint.Types
 
-/-!
-# Viewpoints
-
-A viewpoint is the presentation of a situation, one of Klein's four relations between the topic
-time and the situation time. At its coarsest it is the opposition of perfective and imperfective. The operators that viewpoints denote are in
-`Semantics/Aspect/Viewpoint/Basic.lean`.
-
-## References
-
-* [klein-1994]
--/
+/-! The linguistic viewpoint types live in the lightweight `Types` module.
+This original entry retains the finite enumeration instance for semantic
+consumers; the constructors and their namespace are unchanged. -/
 
 @[expose] public section
 
 namespace Aspect
 
-/-- The viewpoints are the four relations of [klein-1994] between the topic time and the situation
-time. -/
-inductive ViewpointType
-  | imperfective
-  | perfective
-  | perfect
-  | prospective
-  deriving DecidableEq, Repr, Inhabited, Fintype
-
-/-- The opposition of perfective and imperfective is viewpoint aspect at its coarsest, the right
-granularity where the fact at issue is that the perfective requires actualization and the
-imperfective does not, or where the opposition is lexically encoded, as in `Verb.perfectivity`. -/
-inductive Perfectivity
-  | perfective
-  | imperfective
-  deriving DecidableEq, Repr, Inhabited
+deriving instance Fintype for ViewpointType
 
 end Aspect
