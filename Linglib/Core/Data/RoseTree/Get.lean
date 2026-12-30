@@ -5,6 +5,7 @@ Authors: Linglib contributors
 -/
 module
 
+public import Linglib.Core.Data.RoseTree.AddressRuntime
 public import Linglib.Core.Data.RoseTree.Basic
 public import Linglib.Core.Order.GornAddress
 
@@ -40,14 +41,6 @@ namespace RoseTree
 variable {α : Type*}
 
 /-! ### Navigation by address -/
-
-/-- The subtree at a Gorn address, `none` if the address leaves the tree. It is written `t[p]?`. -/
-def subtreeAt (t : RoseTree α) (p : GornAddress) : Option (RoseTree α) := go t p.toList
-where
-  /-- The subtree reached by following a list of daughter indices. -/
-  go : RoseTree α → List ℕ → Option (RoseTree α)
-  | t, [] => some t
-  | t, i :: rest => t.children[i]?.bind fun c ↦ go c rest
 
 /-- The positions of `t` are the addresses inside it. Node identity is the position, never the
 subtree, since identical subtrees occur at several positions, so orders and graphs live on

@@ -33,15 +33,6 @@ namespace RoseTree
 
 variable {α : Type*}
 
-/-- Replace the subtree at a Gorn address; an address outside the tree leaves it unchanged. -/
-def replaceAt (t : RoseTree α) (p : GornAddress) (new : RoseTree α) : RoseTree α :=
-  go new t p.toList
-where
-  /-- Replacement along a list of daughter indices. -/
-  go (new : RoseTree α) : RoseTree α → List ℕ → RoseTree α
-  | _, [] => new
-  | node a cs, i :: p => node a (cs.modify i (go new · p))
-
 @[simp] theorem replaceAt_one (t new : RoseTree α) : t.replaceAt 1 new = new := by
   cases t; rfl
 
