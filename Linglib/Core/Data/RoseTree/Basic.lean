@@ -128,19 +128,6 @@ theorem numLeaves_node_of_ne_nil (a : α) {cs : List (RoseTree α)} (h : cs ≠ 
 
 /-! ### Height -/
 
-/-- The height is the number of nodes on a longest path from the root to a leaf, so a leaf has
-height `1`. This is the convention of `BinaryTree.height`, where `nil` has height `0`. -/
-def height : RoseTree α → ℕ :=
-  fold fun _ hs ↦ hs.foldr max 0 + 1
-
-@[simp] theorem height_node (a : α) (cs : List (RoseTree α)) :
-    height (node a cs) = (cs.map height).foldr max 0 + 1 := by
-  simp only [height, fold_node]
-
-theorem height_pos (t : RoseTree α) : 0 < t.height := by
-  cases t with
-  | node a cs => rw [height_node]; exact Nat.succ_pos _
-
 theorem height_lt_of_mem {t c : RoseTree α} (h : c ∈ t.children) : c.height < t.height := by
   cases t with
   | node a cs =>
