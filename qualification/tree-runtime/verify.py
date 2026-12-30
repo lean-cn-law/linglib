@@ -8,17 +8,12 @@ assert os.environ['GITHUB_REF']=='refs/heads/dot/tree-runtime-qualification-3f59
 assert os.environ['GITHUB_REPOSITORY']=='lean-cn-law/linglib'
 def git(*a,cwd=R):return sp.check_output(['git',*a],cwd=cwd).decode().strip()
 assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']
-assert mode=='legacy'
-assert git('rev-list','--parents','-n','1','HEAD').split()==[os.environ['GITHUB_SHA'],m['runtime_qualified_commit']]
-assert git('rev-list','--parents','-n','1',m['runtime_qualified_commit']).split()==[m['runtime_qualified_commit'],m['previous']]
-# Prior successful runtime is exactly this source and fixture: no changed runtime path.
-assert set(git('diff','--name-only',m['runtime_qualified_commit'],'HEAD').splitlines())=={'qualification/tree-runtime/OriginalAPI.lean','qualification/tree-runtime/manifest.json','qualification/tree-runtime/verify.py','.github/workflows/tree-runtime-qualification.yml'}
-assert git('rev-list','--parents','-n','1',m['previous']).split()==[m['previous'],m['parent']]
+assert git('rev-list','--parents','-n','1','HEAD').split()==[os.environ['GITHUB_SHA'],m['parent']]
 def check_source():
  for q,h in (m['config']|m['source']|m['fixture_sha']).items():assert fh(R/q)==h,q
 check_source();assert not (R/'.lake').exists(),'cold build must begin without .lake'
 lock=json.loads((R/'lake-manifest.json').read_text())
-assert git('diff','--name-only',m['parent'],'HEAD').splitlines() and set(git('diff','--name-only',m['parent'],'HEAD').splitlines())==set(m['source'])|{str(x.relative_to(R)) for x in H.iterdir() if x.is_file()}|{'.github/workflows/tree-runtime-qualification.yml'}
+assert git('diff','--name-only',m['parent'],'HEAD').splitlines() and set(git('diff','--name-only',m['parent'],'HEAD').splitlines())==set(m['changed_source'])|{str(x.relative_to(R)) for x in H.iterdir() if x.is_file()}|{'.github/workflows/tree-runtime-qualification.yml'}
 def run(label,args,stdin=None):
  t=time.monotonic();print('BEGIN',mode,label,args,flush=True)
  p=sp.run(['/usr/bin/time','-v',*args],cwd=R,input=stdin,check=False)

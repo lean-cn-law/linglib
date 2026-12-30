@@ -229,6 +229,19 @@ theorem filterMap_leafList_node_of_eq_none {f : α → Option β} {a : α} (ha :
   | nil => simp [ha]
   | cons c cs => exact filterMap_leafList_node_of_ne_nil f a (List.cons_ne_nil c cs)
 
+/-- The height is the number of nodes on a longest path from the root to a leaf, so a leaf has
+height `1`. This is the convention of `BinaryTree.height`, where `nil` has height `0`. -/
+def height : RoseTree α → Nat :=
+  fold fun _ hs ↦ hs.foldr max 0 + 1
+
+@[simp] theorem height_node (a : α) (cs : List (RoseTree α)) :
+    height (node a cs) = (cs.map height).foldr max 0 + 1 := by
+  simp only [height, fold_node]
+
+theorem height_pos (t : RoseTree α) : 0 < t.height := by
+  cases t with
+  | node a cs => rw [height_node]; exact Nat.succ_pos _
+
 /-! ### Instances -/
 
 instance [Inhabited α] : Inhabited (RoseTree α) := ⟨leaf default⟩

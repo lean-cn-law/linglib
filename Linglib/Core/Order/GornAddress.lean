@@ -258,22 +258,7 @@ instance : LocallyFiniteOrderBot GornAddress :=
   .ofIic GornAddress (fun p ↦ p.inits.toFinset) fun a p ↦ by
     rw [List.mem_toFinset, mem_inits]
 
-/-- The head of an address of depth `n`, or the address itself if it is shallower. -/
-def take (n : ℕ) (p : GornAddress) : GornAddress := ⟨p.toList.take n⟩
-
-@[simp] theorem take_toList (n : ℕ) (p : GornAddress) : (p.take n).toList = p.toList.take n := rfl
-
-@[simp] theorem take_zero (p : GornAddress) : p.take 0 = 1 := rfl
-
-@[simp] theorem take_one (n : ℕ) : take n 1 = 1 := GornAddress.ext List.take_nil
-
-@[simp] theorem take_succ_of_mul (n i : ℕ) (p : GornAddress) :
-    (of i * p).take (n + 1) = of i * p.take n := rfl
-
 theorem take_le (n : ℕ) (p : GornAddress) : p.take n ≤ p := List.take_prefix n p.toList
-
-@[simp] theorem depth_take (n : ℕ) (p : GornAddress) : (p.take n).depth = min n p.depth :=
-  List.length_take
 
 theorem take_depth_of_le (h : q ≤ p) : p.take q.depth = q :=
   GornAddress.ext (List.prefix_iff_eq_take.1 h).symm

@@ -201,3 +201,15 @@ example (t : RoseTree Nat) (p : GornAddress) (s : RoseTree Nat) :
 example (t s : RoseTree Nat) : t.replaceAt 1 s = s := RoseTree.replaceAt_one t s
 
 example (t : RoseTree Nat) (p : GornAddress) : t[p]? = t.subtreeAt p := rfl
+
+-- Preserve exact old mathematical theorems over the relocated runtime computations.
+#check @GornAddress.take
+#check @GornAddress.take_le
+#check @GornAddress.take_depth_of_le
+#check @GornAddress.depth_take
+#check @RoseTree.height
+#check @RoseTree.height_node
+#check @RoseTree.height_lt_of_mem
+example (n : Nat) (p : GornAddress) : p.take n ≤ p := GornAddress.take_le n p
+example (p q : GornAddress) (h : q ≤ p) : p.take q.depth = q := GornAddress.take_depth_of_le h
+example (t c : RoseTree Nat) (h : c ∈ t.children) : c.height < t.height := RoseTree.height_lt_of_mem h

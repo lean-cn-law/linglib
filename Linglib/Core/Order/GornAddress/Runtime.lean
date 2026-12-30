@@ -59,4 +59,19 @@ def depth (p : GornAddress) : Nat := p.toList.length
 theorem depth_eq_zero : depth p = 0 ↔ p = 1 :=
   List.length_eq_zero_iff.trans GornAddress.ext_iff.symm
 
+/-- The head of an address of depth `n`, or the address itself if it is shallower. -/
+def take (n : Nat) (p : GornAddress) : GornAddress := ⟨p.toList.take n⟩
+
+@[simp] theorem take_toList (n : Nat) (p : GornAddress) : (p.take n).toList = p.toList.take n := rfl
+
+@[simp] theorem take_zero (p : GornAddress) : p.take 0 = 1 := rfl
+
+@[simp] theorem take_one (n : Nat) : take n 1 = 1 := GornAddress.ext List.take_nil
+
+@[simp] theorem take_succ_of_mul (n i : Nat) (p : GornAddress) :
+    (of i * p).take (n + 1) = of i * p.take n := rfl
+
+@[simp] theorem depth_take (n : Nat) (p : GornAddress) : (p.take n).depth = min n p.depth :=
+  List.length_take
+
 end GornAddress

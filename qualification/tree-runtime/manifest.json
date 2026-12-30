@@ -1,27 +1,27 @@
 {
-  "parent": "3f591d1fc42acf4379dc70e5d6b9bdcbf8d6249c",
+  "parent": "9845f9e470c1a78aec862665db12904fbd84a89e",
   "config": {
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lakefile.lean": "735ecc7c586cd41a176241b1872c13fcf4923b2c4c708936e5d8acad126d483a",
     "lake-manifest.json": "f1d160d3c82928e11a25644c93424b0d805372f4b76d1e70473df8c91fedbdd6"
   },
   "source": {
-    "Linglib/Core/Data/RoseTree/Runtime.lean": "b0357df0e64a48e87876803d505b50d895faf4a7235f44f396825cbe75d7ffe8",
-    "Linglib/Core/Data/RoseTree/Basic.lean": "f85d87be2ef2516313cdef7fc7b51689311eb0e419655009be53442f08898062",
+    "Linglib/Core/Data/RoseTree/Runtime.lean": "8a5b5dc49f1e37a42fd9003cf15824ba864c42b37bf91b79e5fc824af01003ec",
+    "Linglib/Core/Data/RoseTree/Basic.lean": "c0094477418cd93884c8163b3c016bce2dc9d1375cf24a1b71399b6991b7e872",
     "Linglib/Syntax/Tree/Basic.lean": "bb0532dbca55d4fd9497a13a8ebc98c417497b57b0b99fe9abebcc8e5402f27c",
     "Linglib/Syntax/Tree/Runtime.lean": "0d3d32798143f1ab4847a47a9c5ed008c4564ab442702566deab91b1ef277b07",
     "Linglib/Syntax/Projection/Tree.lean": "fc633a2884e29b2d69d3a497a62864b9158f240acce80cc43e054a48fd847b71",
     "Linglib/Syntax/Projection/Head.lean": "40ec27479c95dbc79809c538f26c5f1edf53af4455328a61029673765b2ab158",
-    "Linglib/Core/Order/GornAddress.lean": "c1287b96c01a5d7f66192c412f273949ef13723a80ffcf85d73572664a6df696",
-    "Linglib/Core/Order/GornAddress/Runtime.lean": "86e1853ce073db0cb87f0278565ef81c0d54ac0065ac27692460d10dfbfe9f72",
+    "Linglib/Core/Order/GornAddress.lean": "5907ffad65eb7af9aea7f7fe03132e36ad139f4bcd652b358a695361d5d9010e",
+    "Linglib/Core/Order/GornAddress/Runtime.lean": "f78a1e9a4de6caa56d3c1abdb7fe4d3a12ace39d6b6db5bce9cba2024caabe32",
     "Linglib/Core/Data/RoseTree/Get.lean": "b604c59753f448a16cef2be4d25569eeb7442267e0b1c5a869455f2c2d7865a6",
     "Linglib/Core/Data/RoseTree/ReplaceAt.lean": "c775402b259494952c304e7704e8e8a2b8da671ccc4868bd6e4465a88257eeb7",
     "Linglib/Core/Data/RoseTree/Positions.lean": "96a6d6548f32c0eb945dd51839ae567c538e58d745b4b997ed1b390fe66f3853",
     "Linglib/Core/Data/RoseTree/AddressRuntime.lean": "4759cf97f60f71dd8c2cb3e19bf9de8e688d534e4e9bc2456b0fc1bdd17fdc96"
   },
   "fixture_sha": {
-    "qualification/tree-runtime/Runtime.lean": "7d46d6171ebf6426f3f8e1717af89ee83ea610d3f7249685bb2ad53abe903398",
-    "qualification/tree-runtime/OriginalAPI.lean": "42e78eca7904c885238da3975e59f858cd0b3161b602cae86202312e4cc2e1b5"
+    "qualification/tree-runtime/Runtime.lean": "96e57e6b019185e05fe31c80fa97114a002d3330d6982431b80444b8a75f6290",
+    "qualification/tree-runtime/OriginalAPI.lean": "4dc8c3697645c6503a1eb2e41267047025e4d681ddd27e1e2c49732245d028c3"
   },
   "options": {
     "autoImplicit": false,
@@ -64,6 +64,10 @@
     "Linglib/Core/Data/RoseTree/ReplaceAt.lean",
     "Linglib/Core/Data/RoseTree/Positions.lean"
   ],
-  "previous": "87d3c60bc8b52cb571052e1c28a5610008edb44d",
-  "runtime_qualified_commit": "ea3b00cf6f70d3cab8e0f2a0f869c8906ba7f4dc"
+  "changed_source": [
+    "Linglib/Core/Data/RoseTree/Basic.lean",
+    "Linglib/Core/Data/RoseTree/Runtime.lean",
+    "Linglib/Core/Order/GornAddress.lean",
+    "Linglib/Core/Order/GornAddress/Runtime.lean"
+  ]
 }

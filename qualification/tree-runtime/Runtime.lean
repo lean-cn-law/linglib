@@ -41,3 +41,16 @@ example (c : RoseTree Nat) (cs : List (RoseTree Nat)) :
       (1, RoseTree.node 0 (c::cs)) :: RoseTree.positionedSubtreesList (c::cs) :=
   RoseTree.positionedSubtrees_node 0 (c::cs)
 #check @RoseTree.mem_positionedSubtreesList
+
+-- Actual legacy law geometry and predicate recursion fuel.
+private def prefixAddress : GornAddress := ⟨[3,1,2]⟩
+#guard prefixAddress.take 0 == 1
+#guard (prefixAddress.take 2).toList == [3,1]
+#guard prefixAddress.take 9 == prefixAddress
+#guard (prefixAddress.take 2).depth == 2
+#guard actual.height == 3
+#guard (RoseTree.node 0 [] : RoseTree Nat).height == 1
+example (n : Nat) (p : GornAddress) : (p.take n).toList = p.toList.take n := GornAddress.take_toList n p
+example (n i : Nat) (p : GornAddress) : (GornAddress.of i * p).take (n + 1) = GornAddress.of i * p.take n := GornAddress.take_succ_of_mul n i p
+example (n : Nat) (p : GornAddress) : (p.take n).depth = min n p.depth := GornAddress.depth_take n p
+example (t : RoseTree Nat) : 0 < t.height := RoseTree.height_pos t
