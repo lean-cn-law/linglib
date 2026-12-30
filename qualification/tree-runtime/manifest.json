@@ -21,7 +21,7 @@
   },
   "fixture_sha": {
     "qualification/tree-runtime/Runtime.lean": "7d46d6171ebf6426f3f8e1717af89ee83ea610d3f7249685bb2ad53abe903398",
-    "qualification/tree-runtime/OriginalAPI.lean": "cfd89f64d8f9bc0d55238fae44ce99cfb5608fcc9e48a18c118b6da729713673"
+    "qualification/tree-runtime/OriginalAPI.lean": "42e78eca7904c885238da3975e59f858cd0b3161b602cae86202312e4cc2e1b5"
   },
   "options": {
     "autoImplicit": false,
@@ -64,5 +64,6 @@
     "Linglib/Core/Data/RoseTree/ReplaceAt.lean",
     "Linglib/Core/Data/RoseTree/Positions.lean"
   ],
-  "previous": "87d3c60bc8b52cb571052e1c28a5610008edb44d"
+  "previous": "87d3c60bc8b52cb571052e1c28a5610008edb44d",
+  "runtime_qualified_commit": "ea3b00cf6f70d3cab8e0f2a0f869c8906ba7f4dc"
 }

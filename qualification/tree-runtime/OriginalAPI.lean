@@ -180,7 +180,7 @@ open PhraseStructure
 #guard decide ((Tree.bind 7 0 (Tree.trace 7 0 : Tree Nat String)).Closed)
 #guard !(decide ((Tree.trace 7 0 : Tree Nat String).Closed))
 #guard decide ((Tree.terminal 0 "x" : Tree Nat String).IsWellFormed)
-#guard !(decide ((RoseTree.node (.terminal 0 "x") [Tree.terminal 0 "y"] : Tree Nat String).IsWellFormed))
+#guard !(decide (Tree.IsWellFormed (RoseTree.node (.terminal 0 "x") [Tree.terminal 0 "y"] : Tree Nat String)))
 #guard (Tree.node 0 [Tree.terminal 0 "a", Tree.terminal 1 "b"]).positionedTerminals.map Prod.snd == [(0,"a"),(1,"b")]
 
 #synth CancelMonoid GornAddress
